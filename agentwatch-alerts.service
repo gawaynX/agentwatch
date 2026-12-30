@@ -1,0 +1,14 @@
+[Unit]
+Description=AgentWatch operator alerts
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=agentwatch-alerts
+WorkingDirectory=/var/lib/agentwatch-alerts
+LoadCredential=telegram:/etc/projectwatch/telegram
+LoadCredential=chat:/etc/projectwatch/chat
+ExecStart=/usr/bin/python3 -I /opt/unicity-pilot/alerts.py
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+NoNewPrivileges=yes

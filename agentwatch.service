@@ -1,0 +1,29 @@
+[Unit]
+Description=AgentWatch Sphere monitor
+After=network-online.target
+StartLimitIntervalSec=240
+StartLimitBurst=6
+[Service]
+User=agentwatch
+RuntimeDirectory=agentwatch
+StateDirectory=agentwatch
+WorkingDirectory=/var/lib/agentwatch
+LoadCredentialEncrypted=seed:/etc/agentwatch.cred
+Environment=EXTERNAL=no
+ExecStart=/usr/bin/node /opt/unicity-pilot/watch.mjs
+Restart=always
+RestartSec=60
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/www/agentwatch/data
+CapabilityBoundingSet=
+MemoryMax=384M
+CPUQuota=35%
+TasksMax=48
+LimitCORE=0
+UMask=0077
+[Install]
+WantedBy=multi-user.target
